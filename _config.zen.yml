@@ -1,0 +1,32 @@
+# ===========================================================================
+# hexo-theme-zen 主题配置（站点根目录版本，随仓库提交）
+# Hexo 会用它覆盖 themes/zen 内的同名配置，所以调主题只改这里。
+# ===========================================================================
+
+# 站点图标（放在 source/favicon.svg，可换成 png/jpg 后同步改这里）
+favicon: favicon.svg
+
+# 顶部导航。链接写站点内的相对路径，主题会用 url_for() 自动加上 /hang/ 前缀
+menu:
+  首页: /
+  归档: archives/
+  关于: about.html
+
+# 页脚版权署名
+copyright:
+  name: Yuhang
+
+# 评论系统（默认关闭；需要时再填，见 README）
+twikoo:
+  enable: false
+  envId:
+  region:
+  lang: zh-CN
+
+beaudar:
+  enable: false
+  repo: yuhang234/hang
+  branch: main
+
+# 页脚友情链接（可留空）
+friends: []
