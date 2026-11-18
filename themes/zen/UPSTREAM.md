@@ -38,6 +38,17 @@
 | `source/css/reading.css` | 新增：中文字体栈（PingFang SC / 微软雅黑 / Noto Sans CJK）、正文 18px + 1.9 行高、段距、标题层级用 `em` 随正文字号缩放、代码块横向滚动与浅色语法配色、图片自适应居中、表格窄屏横向滚动、768px / 560px 两档断点、`prefers-reduced-motion` |
 | `source/css/partial/atom-one-dark.min.css` | 删除：深色代码配色与浅色正文不协调，改由 `reading.css` 提供浅色配色 |
 
+### 4. 移除评论组件
+
+本博客不需要评论，上游自带的评论子系统整块删除：
+
+| 文件 | 改动 |
+| --- | --- |
+| `layout/components/twikoo.ejs` / `layout/components/beaudar.ejs` | 删除：评论区组件模板 |
+| `source/js/twikoo.all.min.js` | 删除：上游随附的 568 KB 第三方包，只被 twikoo 组件引用；压缩包头部要求的 LICENSE 未随仓库提交，发布它也缺 MIT 声明 |
+| `layout/post.ejs` | 删除两个组件的挂载点 |
+| `_config.zen.yml`（站点根） | 删除 `twikoo` / `beaudar` 两段配置 |
+
 ## 升级上游的方式
 
 1. `git clone https://github.com/mouyase/hexo-theme-zen` 到临时目录，切到目标提交；

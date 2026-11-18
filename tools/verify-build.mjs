@@ -70,7 +70,7 @@ if (fs.existsSync(path.join(PUBLIC_DIR, 'index.html'))) {
   if (cssRefs.length === 0) {
     fail('首页没有任何以 / 开头的站内资源引用，配置可能有问题');
   }
-  const badOnIndex = cssRefs.filter(u => !u.startsWith(EXPECTED_PREFIX));
+  const badOnIndex = cssRefs.filter(u => !u.startsWith('//') && !u.startsWith(EXPECTED_PREFIX));
   if (badOnIndex.length > 0) {
     fail(`首页存在未加 ${EXPECTED_PREFIX} 前缀的站内链接：${badOnIndex.join(', ')}`);
   } else {
@@ -90,7 +90,7 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   for (const match of html.matchAll(attrRe)) {
     const url = match[1];
-    if (url === '//' || url.startsWith('//')) continue; // 协议相对外链
+    if (url.startsWith('//')) continue; // 协议相对外链
     if (!url.startsWith(EXPECTED_PREFIX)) {
       if (!offenders.has(url)) offenders.set(url, new Set());
       offenders.get(url).add(rel);
@@ -113,7 +113,7 @@ for (const file of htmlFiles) {
   for (const match of html.matchAll(/(?:href|src)="(\/hang\/[^"]*)"/g)) {
     const url = match[1].split('#')[0].split('?')[0];
     if (url.endsWith('/')) continue; // 目录，由 index.html 承接
-    const relPath = url.slice(EXPECTED_PREFIX.length);
+    const relPath = decodeURIComponent(url.slice(EXPECTED_PREFIX.length));
     if (!relPath.includes('.')) continue;
     referenced.add(relPath);
   }

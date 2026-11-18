@@ -17,17 +17,5 @@ menu:
 copyright:
   name: Yuhang
 
-# 评论系统（默认关闭；需要时再填，见 README）
-twikoo:
-  enable: false
-  envId:
-  region:
-  lang: zh-CN
-
-beaudar:
-  enable: false
-  repo: yuhang234/hang
-  branch: main
-
 # 页脚友情链接（可留空）
 friends: []

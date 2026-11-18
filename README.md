@@ -62,9 +62,11 @@ description: 一句话摘要，用于 <meta name="description">   # 可选
 
 ### 新增独立页面
 
-```bash
-npx hexo new page about          # 生成 source/about/index.md
-```
+直接在 `source/` 下写 Markdown 文件，文件名就是 URL：`source/about.md` 渲染为 `/hang/about.html`，
+`_config.zen.yml` 里菜单「关于」指向的就是它。
+
+不要用 `npx hexo new page about`：它生成 `source/about/index.md`，URL 变成 `/hang/about/`，
+菜单里的 `about.html` 就没人接手，`tools/verify-build.mjs` 第 4 项检查会直接失败。
 
 页面使用 `themes/zen/layout/page.ejs`（只有标题 + 正文，不带日期）。
 
@@ -171,7 +173,7 @@ GitHub Pages 对它有特殊规则：用户主页仓库永远发布在**域名�
 
 `themes/zen/` 是上游 [mouyase/hexo-theme-zen](https://github.com/mouyase/hexo-theme-zen)
 的 vendored 副本（上游固定在本仓库记录的 commit），带本仓库补丁：修复子路径部署的硬编码链接、
-新增 `page.ejs`/分页/上一篇下一篇、以及 `reading.css` 中文长文排版层。
+新增 `page.ejs`/分页/上一篇下一篇、`reading.css` 中文长文排版层，以及移除评论组件与其随附脚本。
 
 - 主题**配置**写在站点根的 `_config.zen.yml`（随仓库提交），不在 `themes/zen/` 里改配置：
   Hexo 读 `themes/<theme>/_config.yml`，再由站点根 `_config.<theme>.yml` 覆盖它（方向是根覆盖主题目录）；
@@ -194,4 +196,4 @@ Node 20+（CI 用 22）。依赖锁在 `package-lock.json`，命令用 `npm ci` 
 
 - `hexo` 8.x、`hexo-renderer-ejs`、`hexo-renderer-marked`
 - `hexo-generator-index` / `archive` / `category` / `tag`、`hexo-server`
-- 无付费服务、无外部凭据；评论（Twikoo / beaudar）默认关闭，需要时在 `_config.zen.yml` 里开。
+- 无付费服务、无外部凭据；主题自带的评论组件（Twikoo / beaudar）已移除，构建产物不含额外第三方脚本。
