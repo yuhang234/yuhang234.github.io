@@ -1,0 +1,17 @@
+<main>
+    <h2><%= page.title %></h2>
+    <% if (site.tags.length) { %>
+    <ul class="blog-posts">
+        <% site.tags.sort('name').each(tag => { %>
+        <li>
+            <span>
+                <i><%= tag.length %> 篇</i>
+            </span>
+            <a href="<%- url_for(tag.path) %>"><%= tag.name %></a>
+        </li>
+        <% }) %>
+    </ul>
+    <% } else { %>
+    <p>还没有标签。</p>
+    <% } %>
+</main>

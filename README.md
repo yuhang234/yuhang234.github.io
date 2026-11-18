@@ -3,7 +3,7 @@
 个人博客：**Hexo + hexo-theme-zen（禅）**，通过 GitHub Actions 自动构建并发布到 GitHub Pages。
 
 - 线上地址：<https://yuhang234.github.io/hang/>
-- 技术栈：Hexo 8 + EJS 主题 `hexo-theme-zen`（vendored 到 `themes/zen/`，已做中文长文与子路径适配）
+- 技术栈：Hexo 8 + EJS 主题 `hexo-theme-zen`（vendored 到 `themes/zen/`，外观与上游一致，只保留子路径部署补丁）
 - 部署方式：artifact 发布（不需要 `gh-pages` 分支），推 `main` 即上线
 
 ---
@@ -49,12 +49,12 @@ npx hexo new post "文章标题"      # 生成 source/_posts/<YYYY-MM-DD>-文章
 ---
 title: 文章标题
 date: 2026-11-17 20:30:00        # 必填，决定排序与 URL
-updated: 2026-11-18 09:00:00     # 可选，只在需要显示「更新于」时写
+updated: 2026-11-18 09:00:00     # 可选，仅作元数据：上游模板不渲染「更新于」
 tags:                            # 可选
   - 读书
 categories:                      # 可选
   - 随笔
-description: 一句话摘要，用于 <meta name="description">   # 可选
+description: 一句话摘要          # 可选；上游模板只用站点级 description 生成 <meta>
 ---
 ```
 
@@ -68,7 +68,26 @@ description: 一句话摘要，用于 <meta name="description">   # 可选
 不要用 `npx hexo new page about`：它生成 `source/about/index.md`，URL 变成 `/hang/about/`，
 菜单里的 `about.html` 就没人接手，`tools/verify-build.mjs` 第 4 项检查会直接失败。
 
-页面使用 `themes/zen/layout/page.ejs`（只有标题 + 正文，不带日期）。
+页面使用上游的 `post.ejs`（独立页面没有 `page.ejs` 时按 Hexo 的 layout 回退链落到它）：
+标题为空、正文照常渲染，日期行也会显示。
+
+### 导航与订阅
+
+导航写在 `_config.zen.yml` 的 `menu` 里，构建后是五项：**首页 / 分类 / 标签 / 关于 / RSS**。
+
+| 导航 | 目标 | 产出 |
+| --- | --- | --- |
+| 首页 | `/` | 首页文章列表（上游 `index.ejs`，带日期） |
+| 分类 | `categories/` | `source/categories/index.md`（`layout: categories`）+ 主题 `categories.ejs` |
+| 标签 | `tags/` | `source/tags/index.md`（`layout: tags`）+ 主题 `tags.ejs` |
+| 关于 | `about.html` | `source/about.md` |
+| RSS | `atom.xml` | `hexo-generator-feed` 生成 `/hang/atom.xml` |
+
+分类页 / 标签页列出全部条目与篇数，条目链接指向 `hexo-generator-category` / `hexo-generator-tag`
+生成的分类、标签归档页（`/hang/categories/<名>/`、`/hang/tags/<名>/`）。
+RSS 是 `feed` 段（`type: atom`、`path: atom.xml`）的产物；改站点地址只需改 `_config.yml` 的 `url`。
+主题只有 `menu` / `favicon` / `copyright` / `friends` 四个配置项，没有分类计数侧栏、标签云、链接、徽章、
+构建时间之类的组件，所以本站也不提供这些。
 
 ### 图片
 
@@ -92,10 +111,12 @@ package.json / lock         # 依赖与锁定版本（构建可复现）
 .github/workflows/deploy.yml # CI：构建 + 自检 + 发布 Pages（仅 main）
 .github/workflows/build-check.yml # CI：PR 上只跑构建 + 自检，不发布
 tools/verify-build.mjs      # 子路径自检脚本（CI 与本地共用）
-themes/zen/                 # vendored 主题（上游 + 本仓库补丁，见该目录 UPSTREAM.md）
-  layout/                   # EJS 模板
-  source/css/style.min.css  # 上游基础样式
-  source/css/reading.css    # 中文长文阅读适配层（本仓库新增）
+themes/zen/                 # vendored 主题（上游 + 极小子路径补丁，见该目录 UPSTREAM.md）
+  layout/                   # EJS 模板（上游原生 + 子路径 / 评论移除 / 分类标签页）
+  source/css/style.min.css  # 上游基础样式（决定全站外观）
+  source/css/partial/atom-one-dark.min.css # 上游自带的代码高亮配色
+source/categories/index.md  # 分类页（layout: categories）
+source/tags/index.md        # 标签页（layout: tags）
 source/_posts/              # 文章（写作任务负责内容）
 source/images/              # 站点图片
 source/about.md             # 关于页
@@ -154,7 +175,7 @@ root: /hang/                            # 带首尾斜杠
 
 `tools/verify-build.mjs` 会在每次构建后检查，任何一条不满足就 `exit 1`：
 
-1. `index.html`、`404.html`、`css/style.min.css`、`css/reading.css` 存在；
+1. `index.html`、`404.html`、`css/style.min.css` 存在，且产物里没有 `css/reading.css`（不保留自建样式覆盖层）；
 2. 首页所有 `/` 开头的链接都带 `/hang/` 前缀；
 3. 全站 HTML 里没有缺 `/hang/` 前缀的站内链接（写了 `href="/"` 会在这里被抓到）；
 4. 被引用的站内资源文件真实存在。
@@ -175,8 +196,13 @@ GitHub Pages 对它有特殊规则：用户主页仓库永远发布在**域名�
 ## 7. 主题说明
 
 `themes/zen/` 是上游 [mouyase/hexo-theme-zen](https://github.com/mouyase/hexo-theme-zen)
-的 vendored 副本（上游固定在本仓库记录的 commit），带本仓库补丁：修复子路径部署的硬编码链接、
-新增 `page.ejs`/分页/上一篇下一篇、`reading.css` 中文长文排版层，以及移除评论组件与其随附脚本。
+的 vendored 副本（上游固定在本文档记录的 commit），**外观与上游完全一致**：
+配色、字号、行高、版心都由上游 `source/css/style.min.css` 与 `source/css/partial/atom-one-dark.min.css`
+决定，本仓库不添加任何 CSS 覆盖层。相对上游只有三类差别：
+
+- 子路径部署补丁（`href="/"` → `url_for('/')`，否则 `/hang/` 下会跳到域名根）；
+- 评论子系统移除（Twikoo / beaudar 模板与随附脚本，见第 9 节）；
+- 分类页 / 标签页模板（`categories.ejs` 填充、`tags.ejs` 新增），供导航里的「分类 / 标签」使用。
 
 - 主题**配置**写在站点根的 `_config.zen.yml`（随仓库提交），不在 `themes/zen/` 里改配置：
   Hexo 读 `themes/<theme>/_config.yml`，再由站点根 `_config.<theme>.yml` 覆盖它（方向是根覆盖主题目录）；
@@ -198,5 +224,5 @@ GitHub Pages 对它有特殊规则：用户主页仓库永远发布在**域名�
 Node 20+（CI 用 22）。依赖锁在 `package-lock.json`，命令用 `npm ci` 保证可复现：
 
 - `hexo` 8.x、`hexo-renderer-ejs`、`hexo-renderer-marked`
-- `hexo-generator-index` / `archive` / `category` / `tag`、`hexo-server`
+- `hexo-generator-index` / `archive` / `category` / `tag` / `feed`、`hexo-server`（`feed` 负责 `/hang/atom.xml`）
 - 无付费服务、无外部凭据；主题自带的评论组件（Twikoo / beaudar）已移除，构建产物不含额外第三方脚本。

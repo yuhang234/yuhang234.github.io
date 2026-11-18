@@ -1,0 +1,19 @@
+<main>
+    <h2>
+        标签：<%= page.tag %>
+    </h2>
+    <ul class="blog-posts">
+        <% page.posts.sort('date', 'desc' ).forEach(post=> { %>
+            <li>
+                <span>
+                    <i>
+                        <time>
+                            <%= date(post.date, 'YYYY/MM/DD' ) %>
+                        </time>
+                    </i>
+                </span>
+                <a href="<%- url_for(post.path) %>"><%- post.title %></a>
+            </li>
+            <% }) %>
+    </ul>
+</main>
