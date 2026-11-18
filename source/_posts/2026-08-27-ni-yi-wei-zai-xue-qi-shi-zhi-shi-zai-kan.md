@@ -1,10 +1,6 @@
 ---
 title: "你以为在学，其实只是\"在看\""
 date: 2026-08-27 15:47:25
-original_url: https://zhuanlan.zhihu.com/p/2076334812554704095
-tags:
-  - 知乎
-zhihu_time: "发布于 2026-08-27 15:47・河北"
 ---
 
 最近我突然意识到一件事：用平板看了半天视频，感觉自己在学习，其实什么都没学进去；用AI的时候一直盯着它出结果，感觉自己在"用工具"，其实是在白白消耗自己的精力。
@@ -17,11 +13,11 @@ zhihu_time: "发布于 2026-08-27 15:47・河北"
 
 但真的没什么区别吗？
 
-我拿平板看了一下午的[YOLO系列](https://zhida.zhihu.com/search?content_id=282309338&content_type=Article&match_order=1&q=YOLO%E7%B3%BB%E5%88%97&zhida_source=entity)教程，看得很认真，截图、划线、还顺手记了笔记。关上平板那一刻，我突然问自己：如果现在让我去写一个训练脚本，我写得出来吗？
+我拿平板看了一下午的YOLO系列教程，看得很认真，截图、划线、还顺手记了笔记。关上平板那一刻，我突然问自己：如果现在让我去写一个训练脚本，我写得出来吗？
 
 写不出来。
 
-我能说出YOLO11m的[backbone](https://zhida.zhihu.com/search?content_id=282309338&content_type=Article&match_order=1&q=backbone&zhida_source=entity)、neck、head大致是什么，也能背出一些常用的[超参数](https://zhida.zhihu.com/search?content_id=282309338&content_type=Article&match_order=1&q=%E8%B6%85%E5%8F%82%E6%95%B0&zhida_source=entity)默认值。但真的要搭一个训练[pipeline](https://zhida.zhihu.com/search?content_id=282309338&content_type=Article&match_order=1&q=pipeline&zhida_source=entity)，第一步该做什么我都得重新去查。
+我能说出YOLO11m的backbone、neck、head大致是什么，也能背出一些常用的超参数默认值。但真的要搭一个训练pipeline，第一步该做什么我都得重新去查。
 
 后来我才发现：**视频给我的不是能力，是一种"我懂了"的错觉**。我看到的每一个操作，背后都有作者替我做了思考、踩过了坑、跳过了重复。视频只把"结果"递给我，中间那段最关键的"加工"——他为什么会这么做、他踩过什么坑、他是按什么顺序排除错误的——全都被剪辑掉了。
 
@@ -45,7 +41,7 @@ AI给的是另一种错觉
 
 我讲不出来。
 
-后来我硬着头皮自己重新梳理了一遍评价指标的选择逻辑、为什么用[macro-F1](https://zhida.zhihu.com/search?content_id=282309338&content_type=Article&match_order=1&q=macro-F1&zhida_source=entity)、不同场景下为什么不能用单一F1。那一遍很慢、很卡，但我自己**讲出来了**。这一遍才真的属于我。
+后来我硬着头皮自己重新梳理了一遍评价指标的选择逻辑、为什么用macro-F1、不同场景下为什么不能用单一F1。那一遍很慢、很卡，但我自己**讲出来了**。这一遍才真的属于我。
 
 工具是放大器，不是替代品
 

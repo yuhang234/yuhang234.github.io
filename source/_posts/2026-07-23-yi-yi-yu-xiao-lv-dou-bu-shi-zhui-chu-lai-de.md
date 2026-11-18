@@ -2,10 +2,6 @@
 title: "意义与效率，都不是追出来的"
 date: 2026-07-23 18:53:14
 updated: 2026-07-23 18:53:15
-original_url: https://zhuanlan.zhihu.com/p/2063698139060646062
-tags:
-  - 知乎
-zhihu_time: "编辑于 2026-07-23 18:53・河北"
 ---
 
 ## 我越来越相信一件事情：
@@ -18,7 +14,7 @@ zhihu_time: "编辑于 2026-07-23 18:53・河北"
 
 问题并不在于追求意义和效率本身，而在于，当追求被推到极端以后，原本的目的就会反过来支配人，最终转化成自己的对立面。
 
-这正是[唯物辩证法](https://zhida.zhihu.com/search?content_id=279678073&content_type=Article&match_order=1&q=%E5%94%AF%E7%89%A9%E8%BE%A9%E8%AF%81%E6%B3%95&zhida_source=entity)所揭示的一个基本规律：
+这正是唯物辩证法所揭示的一个基本规律：
 
 **任何事物内部都包含着相互对立的两个方面。当其中一方面被无限强化，它就可能越过合理边界，转化为自己的反面。**
 
@@ -62,7 +58,7 @@ zhihu_time: "编辑于 2026-07-23 18:53・河北"
 
 效率也是如此。
 
-一个人为了提高效率，开始寻找更好的软件、更好的笔记方法、更科学的时间安排、更完善的[任务管理系统](https://zhida.zhihu.com/search?content_id=279678073&content_type=Article&match_order=1&q=%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F&zhida_source=entity)。
+一个人为了提高效率，开始寻找更好的软件、更好的笔记方法、更科学的时间安排、更完善的任务管理系统。
 
 他制定计划，修改计划，分析自己的状态，研究专注力，调整工作流程。
 
@@ -98,7 +94,7 @@ zhihu_time: "编辑于 2026-07-23 18:53・河北"
 
 我们可以借用量子力学中的“叠加态”作为一种比喻。
 
-严格来说，量子力学并不能直接证明人生哲学，但“[叠加态](https://zhida.zhihu.com/search?content_id=279678073&content_type=Article&match_order=2&q=%E5%8F%A0%E5%8A%A0%E6%80%81&zhida_source=entity)与[测量坍塌](https://zhida.zhihu.com/search?content_id=279678073&content_type=Article&match_order=1&q=%E6%B5%8B%E9%87%8F%E5%9D%8D%E5%A1%8C&zhida_source=entity)”的图景，确实可以帮助我们理解选择与行动。
+严格来说，量子力学并不能直接证明人生哲学，但“叠加态与测量坍塌”的图景，确实可以帮助我们理解选择与行动。
 
 在没有进行观测之前，一个量子系统可以由多种可能状态共同描述；而当测量真正发生时，原本并存的可能性便呈现为一个具体结果。
 

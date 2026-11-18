@@ -1,10 +1,6 @@
 ---
 title: "只有行动是三维的"
 date: 2026-08-25 21:48:05
-original_url: https://zhuanlan.zhihu.com/p/2075700172353450318
-tags:
-  - 知乎
-zhihu_time: "发布于 2026-08-25 21:48・河北"
 ---
 
 我最近突然意识到一件事：这个世界，根本不看你脑子里在想什么。
@@ -19,9 +15,9 @@ zhihu_time: "发布于 2026-08-25 21:48・河北"
 
 你拿一张画得再好的平面图，去跟一个立体世界硬碰，你当然被降维打击。不是你不行，是你拿错了维度跟它比。
 
-去年我做课堂[行为识别](https://zhida.zhihu.com/search?content_id=282165700&content_type=Article&match_order=1&q=%E8%A1%8C%E4%B8%BA%E8%AF%86%E5%88%AB&zhida_source=entity)那个项目，整个过程就是这样的。
+去年我做课堂行为识别那个项目，整个过程就是这样的。
 
-一开始我在脑子里把方案想得特别全：用 [YOLO11m](https://zhida.zhihu.com/search?content_id=282165700&content_type=Article&match_order=1&q=YOLO11m&zhida_source=entity) 做检测，用 [ByteTrack](https://zhida.zhihu.com/search?content_id=282165700&content_type=Article&match_order=1&q=ByteTrack&zhida_source=entity) 或者 [BoT-SORT](https://zhida.zhihu.com/search?content_id=282165700&content_type=Article&match_order=1&q=BoT-SORT&zhida_source=entity) 做追踪，怎么处理遮挡，怎么算认知参与度。逻辑上全都通了。那段时间我觉得自己特别“懂”这个方向，跟人聊起来头头是道。
+一开始我在脑子里把方案想得特别全：用 YOLO11m 做检测，用 ByteTrack 或者 BoT-SORT 做追踪，怎么处理遮挡，怎么算认知参与度。逻辑上全都通了。那段时间我觉得自己特别“懂”这个方向，跟人聊起来头头是道。
 
 结果呢？真到标注数据的时候，几千张图，一张一张框，框到后面眼睛都花了。真到训练的时候，模型跑起来，效果就是上不去，一遇到遮挡就崩，跟我脑子里那个设想完全是两回事。
 
@@ -29,7 +25,7 @@ zhihu_time: "发布于 2026-08-25 21:48・河北"
 
 论文被拒的时候，也是同样的道理。
 
-收到[拒稿信](https://zhida.zhihu.com/search?content_id=282165700&content_type=Article&match_order=1&q=%E6%8B%92%E7%A8%BF%E4%BF%A1&zhida_source=entity)那天，我第一反应是：我觉得这篇写得挺好的啊。我在脑子里反复跟自己讲道理，讲这个工作多有价值，讲审稿人是不是没看懂。没用。被拒就是被拒，这是现实，是[三维世界](https://zhida.zhihu.com/search?content_id=282165700&content_type=Article&match_order=1&q=%E4%B8%89%E7%BB%B4%E4%B8%96%E7%95%8C&zhida_source=entity)里真实发生的一件事，它不理会我脑子里怎么想。
+收到拒稿信那天，我第一反应是：我觉得这篇写得挺好的啊。我在脑子里反复跟自己讲道理，讲这个工作多有价值，讲审稿人是不是没看懂。没用。被拒就是被拒，这是现实，是三维世界里真实发生的一件事，它不理会我脑子里怎么想。
 
 然后我做了什么？改，重投，写逐点回复，补数据可用性说明，重新整理复现仓库。一步一步，把那些“我觉得”全扔到一边，只做“我要把它推进下去”的事。
 

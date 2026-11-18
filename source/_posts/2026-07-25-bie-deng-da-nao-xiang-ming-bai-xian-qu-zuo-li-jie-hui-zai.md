@@ -1,10 +1,6 @@
 ---
 title: "别等大脑想明白：先去做，理解会在行动中长出来"
 date: 2026-07-25 22:33:37
-original_url: https://zhuanlan.zhihu.com/p/2064478396688683162
-tags:
-  - 知乎
-zhihu_time: "发布于 2026-07-25 22:33・河北"
 ---
 
 我最近突然意识到一个很重要的学习和工作方法。
@@ -67,9 +63,9 @@ zhihu_time: "发布于 2026-07-25 22:33・河北"
 
 一篇论文，从确定问题、收集数据、训练模型，到分析结果、完成写作以及反复修改，本来就是一个漫长的过程。你不能要求自己在项目开始的时候，就完全理解后面所有的问题。
 
-我做[课堂行为识别](https://zhida.zhihu.com/search?content_id=279820147&content_type=Article&match_order=1&q=%E8%AF%BE%E5%A0%82%E8%A1%8C%E4%B8%BA%E8%AF%86%E5%88%AB&zhida_source=entity)相关研究的时候，也不是一开始就把所有东西都想明白了。
+我做课堂行为识别相关研究的时候，也不是一开始就把所有东西都想明白了。
 
-真实课堂视频应该怎么处理？行为类别应该怎么定义？[YOLO模型](https://zhida.zhihu.com/search?content_id=279820147&content_type=Article&match_order=1&q=YOLO%E6%A8%A1%E5%9E%8B&zhida_source=entity)怎样训练？[ByteTrack](https://zhida.zhihu.com/search?content_id=279820147&content_type=Article&match_order=1&q=ByteTrack&zhida_source=entity)和BoT-SORT应该怎样选择？检测、跟踪以及后面的认知参与分析应该怎样连接？
+真实课堂视频应该怎么处理？行为类别应该怎么定义？YOLO模型怎样训练？ByteTrack和BoT-SORT应该怎样选择？检测、跟踪以及后面的认知参与分析应该怎样连接？
 
 这些问题不可能在第一天就全部想清楚。
 
