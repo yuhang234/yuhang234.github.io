@@ -53,19 +53,36 @@
 
 不要重新引入这四个文件中的任何一个。
 
-### 3. 分类页 / 标签页模板
+### 3. 分类 / 标签 / 归档的列表模板
 
-导航里有「分类 / 标签」两项，需要能列出全部条目；上游只留了一个 0 字节的 `categories.ejs` 占位，
-没有 `tags.ejs`。为此只补这两个模板，沿用上游 `index.ejs` 的标记结构（`main` + `h2` + `ul.blog-posts`）
-和 `style.min.css` 已有的样式，不引入新的 CSS：
+上游只留下一个 0 字节的 `categories.ejs` 占位，既没有 `tags.ejs`，也没有单个词条页与归档页的模板。
+而导航里有「分类 / 标签」两项，`index.ejs` 又只列 `site.posts`；那些入口一旦点进去就会退回
+`index.ejs`，显示全站 24 篇，而不是该词条自己的文章。为此补了下面五个模板，全部沿用上游
+`index.ejs` 的标记结构（`main` + `h2` + `ul.blog-posts`）与 `style.min.css` 已有样式，
+**不引入任何新的 CSS**，所以外观仍由 `style.min.css` 单独决定：
 
 | 文件 | 改动 |
 | --- | --- |
 | `layout/categories.ejs` | 填充：遍历 `site.categories`，列出分类名与篇数（上游该文件为 0 字节） |
 | `layout/tags.ejs` | 新增：遍历 `site.tags`，列出标签名与篇数 |
+| `layout/category.ejs` | 新增：单个分类页，只遍历 `page.posts`，标题「分类：<名称>」 |
+| `layout/tag.ejs` | 新增：单个标签页，只遍历 `page.posts`，标题「标签：<名称>」 |
+| `layout/archive.ejs` | 新增：归档页（`/archives/` 与按年/月），只遍历 `page.posts`，标题「归档[: 年 [月]]」 |
 
-对应的页面是站点根的 `source/categories/index.md`（`layout: categories`）与
-`source/tags/index.md`（`layout: tags`）。
+前两个对应站点根的 `source/categories/index.md`（`layout: categories`）与
+`source/tags/index.md`（`layout: tags`）；后三个正是 Hexo 给 `/categories/<name>/`、
+`/tags/<name>/`、`/archives/…` 解析布局时最先命中的名字（`['category','archive','index']`、
+`['tag','archive','index']`、`['archive','index']`）。
+
+三个词条/归档模板**必须**用 `page.posts`（当前页自己的文章），绝不能用 `site.posts`；
+`index.ejs` 保持与上游 `2503043253` 逐字节一致（`sha256` 相同），首页列表因此仍来自 `site.posts`。
+`tools/verify-build.mjs` 之外，本任务另有一次性的 `verify-terms.mjs` 逐个词条核对产物篇数。
+
+**已接受的权衡（dropped paginator / orphaned pages）**：上游 `index.ejs` 不渲染 `paginator`，
+而 `_config.yml` 里 `index_generator.per_page` 仍是 10，于是 Hexo 会额外产出
+`/hang/page/2/`、`/page/3/` 这些与首页字节相同的整站列表，且没有任何入口链接过去。
+这属于「按上游原样保留 `index.ejs`」的必然结果，评审（review-2）判定 `no-op`，
+本仓库接受现状、不作为缺陷修补；要消除它只能改上游模板或调 `per_page`，两者都超出本任务范围。
 
 ### 4. 上游根目录未收录的文件
 
@@ -87,19 +104,24 @@ diff -rq <repo>/themes/zen /tmp/zen-upstream --exclude=.git
 预期输出只剩：
 
 ```
+Only in /tmp/zen-upstream: _config.zen.yml
 Files themes/zen/layout/404.ejs and /tmp/zen-upstream/layout/404.ejs differ
-Files themes/zen/layout/categories.ejs ... differ
-Files themes/zen/layout/partial/header.ejs ... differ
-Files themes/zen/layout/post.ejs ... differ
-Only in themes/zen/layout: tags.ejs
-Only in themes/zen: UPSTREAM.md
+Only in themes/zen/layout: archive.ejs
+Files themes/zen/layout/categories.ejs and /tmp/zen-upstream/layout/categories.ejs differ
+Only in themes/zen/layout: category.ejs
 Only in /tmp/zen-upstream/layout: components
+Files themes/zen/layout/partial/header.ejs and /tmp/zen-upstream/layout/partial/header.ejs differ
+Files themes/zen/layout/post.ejs and /tmp/zen-upstream/layout/post.ejs differ
+Only in themes/zen/layout: tag.ejs
+Only in themes/zen/layout: tags.ejs
 Only in /tmp/zen-upstream: README.md
 Only in /tmp/zen-upstream/source: js
+Only in themes/zen: UPSTREAM.md
 ```
 
-即：外观文件（`source/css/` 全部）与上游逐字节一致，差异只在上面第 1–3 组模板，
-以及第 4 组的两个未收录文件。
+即：外观文件（`source/css/`、`source/js/` 里除已删的 twikoo 包外全部）与上游逐字节一致，
+差异只落在第 1–3 组模板，以及第 4 组的两个未收录文件。`layout/index.ejs` 不在差异列表里，
+可单独核对 `sha256sum themes/zen/layout/index.ejs` 与上游同路径文件相同。
 
 ## 升级上游的方式
 
@@ -107,7 +129,8 @@ Only in /tmp/zen-upstream/source: js
 2. 用新文件整体替换 `layout/` 与 `source/`，**排除** `layout/components/` 与 `source/js/twikoo.all.min.js`；
 3. 在 `layout/partial/header.ejs` 与 `layout/404.ejs` 重新打上 `url_for('/')` 补丁；
 4. 在 `layout/post.ejs` 删掉两个评论组件挂载点；
-5. 重新补上 `layout/categories.ejs` 与 `layout/tags.ejs`（参考本文件第 3 组）；
+5. 重新补上 `layout/categories.ejs`、`layout/tags.ejs`、`layout/category.ejs`、`layout/tag.ejs`、
+   `layout/archive.ejs`（参考本文件第 3 组）；
 6. 更新本文件顶部的「固定的上游提交」；
 7. `npm run build` —— `tools/verify-build.mjs` 会拦住子路径前缀被回退、以及自建样式覆盖层复活；
 8. 本地按 README 第 1 节的 `/hang/` 子路径方式预览一遍。
