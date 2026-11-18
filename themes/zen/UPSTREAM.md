@@ -78,6 +78,11 @@
 `index.ejs` 保持与上游 `2503043253` 逐字节一致（`sha256` 相同），首页列表因此仍来自 `site.posts`。
 `tools/verify-build.mjs` 之外，本任务另有一次性的 `verify-terms.mjs` 逐个词条核对产物篇数。
 
+**分页关闭**：这三个模板都不渲染 `paginator`，所以 `_config.yml` 里
+`category_generator.per_page` 与 `tag_generator.per_page` 都设为 `0`（与 `archive_generator`
+一致）。否则 `/tags/知乎/` 只显示第一页 10 篇，而列表页写着「23 篇」，`/page/2/`、`/page/3/`
+又没有入口；设成 `0` 后每个词条页一次列出全部文章。
+
 **已接受的权衡（dropped paginator / orphaned pages）**：上游 `index.ejs` 不渲染 `paginator`，
 而 `_config.yml` 里 `index_generator.per_page` 仍是 10，于是 Hexo 会额外产出
 `/hang/page/2/`、`/page/3/` 这些与首页字节相同的整站列表，且没有任何入口链接过去。
