@@ -4,6 +4,8 @@ public/
 db.json
 .deploy_git/
 *.log
+__pycache__/
+*.pyc
 
 # 编辑器 / 系统
 .DS_Store
