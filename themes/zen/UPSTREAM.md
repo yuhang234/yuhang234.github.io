@@ -28,6 +28,7 @@
 | --- | --- |
 | `layout/page.ejs` | 新增：独立页面不再落到 `post` 布局（去掉页面上的发布日期，只留标题 + 正文） |
 | `layout/post.ejs` | 无条件渲染标题与日期，增加标签、更新时间（仅在 Front Matter 写了 `updated` 时）与「上一篇 / 下一篇」导航 |
+| `layout/categories.ejs` | 删除：0 字节空模板，Hexo 的布局查找从不请求 `categories`（分类页走 `category` → `archive` → `index`），留着只会误导升级时重放 |
 | `layout/index.ejs` | 增加归档/标签/分类页标题，按 `page.total > 1` 渲染分页器，日期用 `datetime` 属性 |
 | `layout/partial/head.ejs` | 引入 `reading.css`；favicon 改为按配置可选；`<title>` 收紧空白；补 `theme-color`；`description` 支持按页覆盖；不再引入 `atom-one-dark` 深色代码配色 |
 
