@@ -2,7 +2,6 @@
 title: "你嘴里说不出来的话，其实是被写作脑改坏了"
 date: 2026-08-03 16:49:43
 updated: 2026-08-03 16:49:44
-source: https://zhuanlan.zhihu.com/p/2067653266410942992
 original_url: https://zhuanlan.zhihu.com/p/2067653266410942992
 tags:
   - 知乎

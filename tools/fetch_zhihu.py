@@ -516,7 +516,6 @@ class Migration:
             fm.append("date: " + date_prefix)
         if info.get("updated"):
             fm.append("updated: " + info["updated"])
-        fm.append("source: " + ARTICLE_URL.format(id=article_id))
         fm.append("original_url: " + ARTICLE_URL.format(id=article_id))
         fm.append("tags:")
         fm.append("  - 知乎")
@@ -543,6 +542,20 @@ class Migration:
         discovered, total = self.list_articles()
         print(f"list: {len(discovered)} article(s) discovered (profile reports 文章{total or '?'})",
               flush=True)
+        try:
+            expected = int(total)
+        except (TypeError, ValueError):
+            expected = 0
+        manifest_ok = bool(discovered) and not (
+            expected and len(discovered) < expected)
+        if not manifest_ok:
+            print(f"  ! incomplete article listing ({len(discovered)} of {total or '?'}); "
+                  f"keeping the existing manifest", flush=True)
+
+        def write_manifest():
+            if manifest_ok:
+                self.render_manifest(discovered, total)
+
         items = discovered
         if self.args.only:
             wanted = set(self.args.only)
@@ -562,6 +575,7 @@ class Migration:
                     and existing.get("file")
                     and os.path.exists(os.path.join(self.root, existing["file"]))):
                 print(f"skip {aid} (already migrated -> {existing['file']})", flush=True)
+                consecutive_failures = 0
                 continue
             print(f"fetch {aid} {item.get('title','')[:40]}", flush=True)
             try:
@@ -583,7 +597,7 @@ class Migration:
                             error="页面未返回正文（疑似风控/安全验证）",
                             doc_title=dump.get("docTitle", ""))
                 print("  ! risk control suspected - stopping the crawl", flush=True)
-                self.render_manifest(discovered, total)
+                write_manifest()
                 return 3
 
             if (not dump.get("ok") or not (dump.get("html") or "").strip()
@@ -634,12 +648,12 @@ class Migration:
             )
             processed += 1
             print(f"  -> {built['file']} ({img['found']} image(s), {status})", flush=True)
-            self.render_manifest(discovered, total)
+            write_manifest()
             time.sleep(self.args.sleep)
 
-        self.render_manifest(discovered, total)
+        write_manifest()
         print(f"done: {processed} written, {failed} failed", flush=True)
-        return 0 if failed == 0 else 1
+        return 0 if failed == 0 and manifest_ok else 1
 
     # -- manifest ---------------------------------------------------------
     def render_manifest(self, items, total):

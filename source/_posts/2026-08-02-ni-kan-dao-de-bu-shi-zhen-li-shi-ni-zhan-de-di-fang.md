@@ -2,7 +2,6 @@
 title: "你看到的不是真理，是你站的地方"
 date: 2026-08-02 21:10:23
 updated: 2026-08-02 21:10:24
-source: https://zhuanlan.zhihu.com/p/2067355950726509283
 original_url: https://zhuanlan.zhihu.com/p/2067355950726509283
 tags:
   - 知乎

@@ -2,7 +2,6 @@
 title: "真正的INTJ：清冷理性只是表象，极致清醒才是内核"
 date: 2026-07-25 10:45:45
 updated: 2026-07-25 10:45:46
-source: https://zhuanlan.zhihu.com/p/2064300150407931837
 original_url: https://zhuanlan.zhihu.com/p/2064300150407931837
 tags:
   - 知乎

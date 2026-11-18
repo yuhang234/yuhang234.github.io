@@ -1,7 +1,6 @@
 ---
 title: "自我的批判"
 date: 2024-11-29 23:56:26
-source: https://zhuanlan.zhihu.com/p/9880722524
 original_url: https://zhuanlan.zhihu.com/p/9880722524
 tags:
   - 知乎

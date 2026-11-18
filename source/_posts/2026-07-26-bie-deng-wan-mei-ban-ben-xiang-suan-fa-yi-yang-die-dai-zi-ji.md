@@ -2,7 +2,6 @@
 title: "别等完美版本：像算法一样迭代自己"
 date: 2026-07-26 09:23:29
 updated: 2026-07-26 09:23:30
-source: https://zhuanlan.zhihu.com/p/2064641882500739236
 original_url: https://zhuanlan.zhihu.com/p/2064641882500739236
 tags:
   - 知乎

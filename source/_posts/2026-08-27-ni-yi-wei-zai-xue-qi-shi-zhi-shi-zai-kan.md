@@ -1,7 +1,6 @@
 ---
 title: "你以为在学，其实只是\"在看\""
 date: 2026-08-27 15:47:25
-source: https://zhuanlan.zhihu.com/p/2076334812554704095
 original_url: https://zhuanlan.zhihu.com/p/2076334812554704095
 tags:
   - 知乎

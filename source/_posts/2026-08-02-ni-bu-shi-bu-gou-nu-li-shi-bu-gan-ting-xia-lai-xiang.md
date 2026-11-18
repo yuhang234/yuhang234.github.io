@@ -1,7 +1,6 @@
 ---
 title: "你不是不够努力，是不敢停下来想"
 date: 2026-08-02 21:42:28
-source: https://zhuanlan.zhihu.com/p/2067364654997837545
 original_url: https://zhuanlan.zhihu.com/p/2067364654997837545
 tags:
   - 知乎

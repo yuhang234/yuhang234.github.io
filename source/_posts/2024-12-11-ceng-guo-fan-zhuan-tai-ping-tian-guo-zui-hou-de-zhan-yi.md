@@ -1,7 +1,6 @@
 ---
 title: "《曾国藩转》太平天国最后的战役"
 date: 2024-12-11 00:13:42
-source: https://zhuanlan.zhihu.com/p/11908937567
 original_url: https://zhuanlan.zhihu.com/p/11908937567
 tags:
   - 知乎

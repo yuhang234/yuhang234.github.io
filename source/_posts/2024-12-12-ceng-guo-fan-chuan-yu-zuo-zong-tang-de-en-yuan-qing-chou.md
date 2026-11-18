@@ -1,7 +1,6 @@
 ---
 title: "《曾国藩传》与左宗棠的恩怨情仇"
 date: 2024-12-12 00:00:23
-source: https://zhuanlan.zhihu.com/p/12128603815
 original_url: https://zhuanlan.zhihu.com/p/12128603815
 tags:
   - 知乎

@@ -1,7 +1,6 @@
 ---
 title: "别等大脑想明白：先去做，理解会在行动中长出来"
 date: 2026-07-25 22:33:37
-source: https://zhuanlan.zhihu.com/p/2064478396688683162
 original_url: https://zhuanlan.zhihu.com/p/2064478396688683162
 tags:
   - 知乎

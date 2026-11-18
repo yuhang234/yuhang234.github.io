@@ -2,7 +2,6 @@
 title: "人一定不要长时间地呆在同一个地方"
 date: 2026-07-23 18:37:18
 updated: 2026-07-23 18:37:19
-source: https://zhuanlan.zhihu.com/p/2063693976914470065
 original_url: https://zhuanlan.zhihu.com/p/2063693976914470065
 tags:
   - 知乎

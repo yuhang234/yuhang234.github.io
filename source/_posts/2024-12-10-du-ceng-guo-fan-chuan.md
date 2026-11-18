@@ -1,7 +1,6 @@
 ---
 title: "读《曾国藩传》"
 date: 2024-12-10 00:18:44
-source: https://zhuanlan.zhihu.com/p/11687442702
 original_url: https://zhuanlan.zhihu.com/p/11687442702
 tags:
   - 知乎

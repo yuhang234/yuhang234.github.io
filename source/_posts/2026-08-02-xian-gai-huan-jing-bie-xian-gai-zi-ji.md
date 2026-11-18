@@ -2,7 +2,6 @@
 title: "先改环境，别先改自己"
 date: 2026-08-02 20:56:10
 updated: 2026-08-02 20:56:11
-source: https://zhuanlan.zhihu.com/p/2067352904508388420
 original_url: https://zhuanlan.zhihu.com/p/2067352904508388420
 tags:
   - 知乎

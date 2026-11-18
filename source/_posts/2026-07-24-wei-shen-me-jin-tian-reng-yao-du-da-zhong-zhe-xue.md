@@ -2,7 +2,6 @@
 title: "为什么今天仍要读《大众哲学》"
 date: 2026-07-24 07:35:29
 updated: 2026-07-24 07:35:30
-source: https://zhuanlan.zhihu.com/p/2063889921249694040
 original_url: https://zhuanlan.zhihu.com/p/2063889921249694040
 tags:
   - 知乎

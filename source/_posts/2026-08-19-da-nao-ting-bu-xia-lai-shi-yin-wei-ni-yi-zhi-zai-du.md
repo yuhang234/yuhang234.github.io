@@ -1,7 +1,6 @@
 ---
 title: "大脑停不下来，是因为你一直在读"
 date: 2026-08-19 14:00:57
-source: https://zhuanlan.zhihu.com/p/2073407976426180913
 original_url: https://zhuanlan.zhihu.com/p/2073407976426180913
 tags:
   - 知乎

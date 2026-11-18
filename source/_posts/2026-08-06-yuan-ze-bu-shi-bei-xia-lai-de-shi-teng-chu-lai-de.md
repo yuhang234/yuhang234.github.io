@@ -2,7 +2,6 @@
 title: "原则不是背下来的，是疼出来的"
 date: 2026-08-06 21:21:05
 updated: 2026-08-06 21:21:06
-source: https://zhuanlan.zhihu.com/p/2068808799025099630
 original_url: https://zhuanlan.zhihu.com/p/2068808799025099630
 tags:
   - 知乎

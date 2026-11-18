@@ -1,7 +1,6 @@
 ---
 title: "依赖高级AI后，我弄丢了自己的主体性"
 date: 2026-07-24 16:50:25
-source: https://zhuanlan.zhihu.com/p/2064029241415672628
 original_url: https://zhuanlan.zhihu.com/p/2064029241415672628
 tags:
   - 知乎

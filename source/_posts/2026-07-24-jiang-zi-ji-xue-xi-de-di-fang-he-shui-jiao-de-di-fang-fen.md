@@ -1,7 +1,6 @@
 ---
 title: "将自己学习的地方和睡觉的地方分开，拥有自己的书房之后有多爽"
 date: 2026-07-24 15:34:07
-source: https://zhuanlan.zhihu.com/p/2064010434227737834
 original_url: https://zhuanlan.zhihu.com/p/2064010434227737834
 tags:
   - 知乎

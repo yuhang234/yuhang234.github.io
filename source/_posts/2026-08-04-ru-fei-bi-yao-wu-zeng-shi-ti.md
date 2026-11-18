@@ -2,7 +2,6 @@
 title: "如非必要，勿增实体"
 date: 2026-08-04 20:59:23
 updated: 2026-08-04 20:59:24
-source: https://zhuanlan.zhihu.com/p/2068078566378582242
 original_url: https://zhuanlan.zhihu.com/p/2068078566378582242
 tags:
   - 知乎

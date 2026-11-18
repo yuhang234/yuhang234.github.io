@@ -1,7 +1,6 @@
 ---
 title: "只有行动是三维的"
 date: 2026-08-25 21:48:05
-source: https://zhuanlan.zhihu.com/p/2075700172353450318
 original_url: https://zhuanlan.zhihu.com/p/2075700172353450318
 tags:
   - 知乎
