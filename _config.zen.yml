@@ -2,6 +2,7 @@
 # hexo-theme-zen 主题配置（站点根目录版本，随仓库提交）
 # Hexo 先读 themes/zen/_config.yml（本仓库没有该文件），再用本文件覆盖；
 # 方向是「站点根覆盖主题目录」，所以调主题只改这里。
+# 主题模板只读取下面这四项：menu / favicon / copyright / friends。
 # ===========================================================================
 
 # 站点图标（放在 source/favicon.svg，可换成 png/jpg 后同步改这里）
@@ -10,8 +11,10 @@ favicon: favicon.svg
 # 顶部导航。链接写站点内的相对路径，主题会用 url_for() 自动加上 /hang/ 前缀
 menu:
   首页: /
-  归档: archives/
+  分类: categories/
+  标签: tags/
   关于: about.html
+  RSS: atom.xml
 
 # 页脚版权署名
 copyright:

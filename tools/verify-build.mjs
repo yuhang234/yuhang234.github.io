@@ -55,12 +55,20 @@ if (!fs.existsSync(PUBLIC_DIR)) {
   process.exit(1);
 }
 
-// 1) 必需产物
-const required = ['index.html', '404.html', 'css/style.min.css', 'css/reading.css'];
+// 1) 必需产物：外观只由上游样式表决定（style.min.css + 上游自带的代码高亮配色），
+//    本仓库不再维护任何覆盖层，所以 css/reading.css 必须不存在
+const required = ['index.html', '404.html', 'css/style.min.css'];
 for (const rel of required) {
   const full = path.join(PUBLIC_DIR, rel);
   if (fs.existsSync(full)) ok(`产物存在：${rel}`);
   else fail(`缺少产物：${rel}`);
+}
+
+// 1b) 反向检查：本仓库自建的样式覆盖层不得复活
+if (fs.existsSync(path.join(PUBLIC_DIR, 'css/reading.css'))) {
+  fail('产物里仍有 css/reading.css：外观必须由上游 style.min.css 决定，不要再加覆盖层');
+} else {
+  ok('产物里没有本仓库自建样式层（css/reading.css 已移除）');
 }
 
 // 2) 首页必须引用 /hang/ 前缀的样式

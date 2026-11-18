@@ -1,0 +1,17 @@
+<main>
+    <h2><%= page.title %></h2>
+    <% if (site.categories.length) { %>
+    <ul class="blog-posts">
+        <% site.categories.sort('name').each(category => { %>
+        <li>
+            <span>
+                <i><%= category.length %> 篇</i>
+            </span>
+            <a href="<%- url_for(category.path) %>"><%= category.name %></a>
+        </li>
+        <% }) %>
+    </ul>
+    <% } else { %>
+    <p>还没有分类。</p>
+    <% } %>
+</main>
