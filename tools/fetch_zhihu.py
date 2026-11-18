@@ -20,8 +20,17 @@ Usage
     python3 tools/fetch_zhihu.py                    # all articles, idempotent
     python3 tools/fetch_zhihu.py --only 2076334812554704095 --force
 
-Idempotency: an article whose Markdown already exists is skipped unless
---force is given, and images already on disk are not re-downloaded.
+Output
+------
+Posts go to `source/_posts/`, images to `source/images/zhihu/<article id>/`,
+and a run that covers the whole discovered list regenerates
+`docs/migration-manifest.md`.  A filtered run (--only/--limit) or an
+incomplete article listing leaves that committed manifest untouched.
+
+Idempotency: an article is skipped only when a previous success/partial record
+in --scratch (default `~/.cache/hang-zhihu/records.json`, never committed)
+names a Markdown file that still exists, so a fresh clone re-fetches; images
+already on disk are not re-downloaded.  --force re-migrates everything.
 """
 
 from __future__ import annotations
