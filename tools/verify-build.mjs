@@ -132,11 +132,6 @@ const postDirs = fs
 if (postDirs.length > 0) ok('存在按日期归档的文章目录', postDirs.map(d => d.name).join(', '));
 else warn('没有生成任何文章页（source/_posts/ 为空？）');
 
-// 6) 提示性检查：一个未加前缀的外链不在检查范围
-if (fs.existsSync(path.join(PUBLIC_DIR, 'css', 'partial', 'atom-one-dark.min.css'))) {
-  warn('仍生成了未使用的 atom-one-dark.min.css（主题深色配色已改由 reading.css 提供）');
-}
-
 console.log('');
 if (warnings.length > 0) {
   console.log(`注意：${warnings.length} 条提示`);

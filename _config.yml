@@ -66,8 +66,7 @@ pagination_dir: page
 # 扩展
 theme: zen
 
-# 代码高亮：与 hexo-theme-zen 的说明保持一致
-# （hljs 高亮由主题内置的 atom-one-dark.min.css 提供样式）
+# 代码高亮：hljs 负责生成标记，配色与横向滚动样式由 reading.css 提供
 syntax_highlighter: highlight.js
 highlight:
   enable: true

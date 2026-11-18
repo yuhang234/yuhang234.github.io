@@ -85,7 +85,7 @@ npx hexo new page about          # 生成 source/about/index.md
 
 ```
 _config.yml                 # 站点配置（url / root / 主题 / 高亮 / 分页）
-_config.zen.yml             # 主题配置（随仓库提交，覆盖 themes/zen 内同名配置）
+_config.zen.yml             # 主题配置（随仓库提交；Hexo 读 themes/zen/_config.yml 后由它覆盖）
 package.json / lock         # 依赖与锁定版本（构建可复现）
 .github/workflows/deploy.yml# CI：构建 + 自检 + 发布 Pages
 tools/verify-build.mjs      # 子路径自检脚本（CI 与本地共用）
@@ -173,7 +173,8 @@ GitHub Pages 对它有特殊规则：用户主页仓库永远发布在**域名�
 的 vendored 副本（上游固定在本仓库记录的 commit），带本仓库补丁：修复子路径部署的硬编码链接、
 新增 `page.ejs`/分页/上一篇下一篇、以及 `reading.css` 中文长文排版层。
 
-- 主题**配置**写在站点根的 `_config.zen.yml`（随仓库提交），不在 `themes/zen/` 里改配置；
+- 主题**配置**写在站点根的 `_config.zen.yml`（随仓库提交），不在 `themes/zen/` 里改配置：
+  Hexo 读 `themes/<theme>/_config.yml`，再由站点根 `_config.<theme>.yml` 覆盖它（方向是根覆盖主题目录）；
 - 改动清单与升级方式见 [`themes/zen/UPSTREAM.md`](themes/zen/UPSTREAM.md)。
 
 ## 8. 排错
