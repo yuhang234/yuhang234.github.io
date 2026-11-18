@@ -1,0 +1,12 @@
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+    <meta name="description" content="<%= page.description || config.description || config.title %>">
+    <meta name="theme-color" content="#fcfbf8">
+    <% if (theme.favicon) { %>
+    <link rel="icon" href="<%- url_for(theme.favicon) %>" />
+    <% } %>
+    <title><% if (page.title) { %><%= page.title %> | <% } %><%= config.title %></title>
+    <%- css('css/style.min') %>
+    <%- css('css/reading') %>
+</head>

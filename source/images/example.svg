@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="示例图：一张极简的山水">
+  <rect width="1200" height="600" fill="#f4f2ec"/>
+  <circle cx="880" cy="170" r="70" fill="#e6dfcd"/>
+  <path d="M0 470 L240 330 L420 430 L620 250 L820 420 L1010 340 L1200 470 L1200 600 L0 600 Z" fill="#dcd8cb"/>
+  <path d="M0 520 L300 430 L520 500 L760 400 L980 500 L1200 440 L1200 600 L0 600 Z" fill="#c9c5b6"/>
+  <text x="600" y="120" font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="42" fill="#8a8579" text-anchor="middle" letter-spacing="8">山水之间</text>
+</svg>

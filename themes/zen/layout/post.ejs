@@ -1,0 +1,29 @@
+<main>
+    <article>
+        <h1 class="post-title"><%= page.title %></h1>
+        <p class="post-meta">
+            <i><time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY-MM-DD') %></time></i>
+            <% if (page.updated && page.updated.valueOf() !== page.date.valueOf()) { %>
+            <span class="post-meta-updated">更新于 <%= date(page.updated, 'YYYY-MM-DD') %></span>
+            <% } %>
+            <% if (page.tags && page.tags.length) { %>
+            <span class="post-tags">
+                <% page.tags.forEach(tag => { %><a href="<%- url_for(tag.path) %>">#<%= tag.name %></a><% }) %>
+            </span>
+            <% } %>
+        </p>
+        <div class="post-content">
+            <%- page.content %>
+        </div>
+    </article>
+    <% if (page.prev || page.next) { %>
+    <nav class="post-nav">
+        <% if (page.prev) { %>
+        <a class="post-nav-prev" href="<%- url_for(page.prev.path) %>">← <%= page.prev.title %></a>
+        <% } else { %><span></span><% } %>
+        <% if (page.next) { %>
+        <a class="post-nav-next" href="<%- url_for(page.next.path) %>"><%= page.next.title %> →</a>
+        <% } %>
+    </nav>
+    <% } %>
+</main>

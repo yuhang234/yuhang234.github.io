@@ -1,0 +1,43 @@
+name: Build check
+
+# PR 上只做构建自检：hexo generate + 子路径检查，不发布任何东西。
+# 真正的发布仍然只发生在 main 上（见 deploy.yml），PR 不会碰 Pages。
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate site
+        run: npx hexo generate
+
+      - name: Verify build (sub-path /hang/)
+        run: node tools/verify-build.mjs

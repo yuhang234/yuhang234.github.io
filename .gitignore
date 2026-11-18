@@ -1,6 +1,14 @@
+# 构建产物与缓存
 node_modules/
 public/
 db.json
 .deploy_git/
+*.log
 __pycache__/
 *.pyc
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
