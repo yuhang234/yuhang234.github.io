@@ -89,7 +89,8 @@ description: 一句话摘要，用于 <meta name="description">   # 可选
 _config.yml                 # 站点配置（url / root / 主题 / 高亮 / 分页）
 _config.zen.yml             # 主题配置（随仓库提交；主题目录没有 _config.yml，配置全部写这里）
 package.json / lock         # 依赖与锁定版本（构建可复现）
-.github/workflows/deploy.yml # CI：构建 + 自检 + 发布 Pages
+.github/workflows/deploy.yml # CI：构建 + 自检 + 发布 Pages（仅 main）
+.github/workflows/build-check.yml # CI：PR 上只跑构建 + 自检，不发布
 tools/verify-build.mjs      # 子路径自检脚本（CI 与本地共用）
 themes/zen/                 # vendored 主题（上游 + 本仓库补丁，见该目录 UPSTREAM.md）
   layout/                   # EJS 模板
@@ -131,6 +132,8 @@ push → main
   常见原因）；构建失败时还有 `ls public` 之类的现场输出，日志不会静默。
 - `permissions` 只给 `contents: read`、`pages: write`、`id-token: write`；`concurrency`
   保证同一时间只有一次发布。
+- PR 上另有 `.github/workflows/build-check.yml`：只跑 `npm ci` + `hexo generate` +
+  `verify-build`，`contents: read` 权限，不接触 Pages。发布永远不会从 PR 发出。
 
 手动触发：Actions → *Deploy to GitHub Pages* → Run workflow。
 
