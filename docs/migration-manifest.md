@@ -4,7 +4,7 @@
 - 文章总数：23（主页「文章」计数），本清单条目 23
 - 状态统计：成功 23 / 部分成功 0 / 失败 0 / 无法获取 0 / 未处理 0
 - 正文文件：`source/_posts/`；图片目录：`source/images/zhihu/<知乎文章 id>/`
-- 发表时间取自文章页 `meta[itemprop=datePublished]`；页面可见文本「发布于/编辑于 …」原文记录在每篇 Front Matter 的 `zhihu_time` 字段
+- 发表时间优先取自文章页 `meta[itemprop=datePublished]`，缺失时回退到页面可见文本并在表内注明；页面可见文本「发布于/编辑于 …」原文记录在每篇 Front Matter 的 `zhihu_time` 字段
 - 迁移保留原文全部文字，未润色、未删减；知乎编辑器产生的零宽空格、空占位段落已去除（纯排版噪声，不含文字）
 - `tags` 统一为 `知乎`（迁移来源标记，非原文标签）
 - 文章类型：`原创` 对应知乎 API `article_type=normal`；非原创（转发/回答/想法）如出现会按其原始类型标注，不冒充原创
@@ -14,7 +14,6 @@
 
 | # | 标题 | 类型 | 发表时间 | 原文 URL | 本地文件 | 图片数 | 状态 |
 |---|---|---|---|---|---|---|---|
-
 | 1 | 你以为在学，其实只是"在看" | 原创 | 2026-08-27 15:47:25 | [https://zhuanlan.zhihu.com/p/2076334812554704095](https://zhuanlan.zhihu.com/p/2076334812554704095) | `source/_posts/2026-08-27-ni-yi-wei-zai-xue-qi-shi-zhi-shi-zai-kan.md` | 0 | success |
 | 2 | 只有行动是三维的 | 原创 | 2026-08-25 21:48:05 | [https://zhuanlan.zhihu.com/p/2075700172353450318](https://zhuanlan.zhihu.com/p/2075700172353450318) | `source/_posts/2026-08-25-zhi-you-xing-dong-shi-san-wei-de.md` | 0 | success |
 | 3 | 大脑停不下来，是因为你一直在读 | 原创 | 2026-08-19 14:00:57 | [https://zhuanlan.zhihu.com/p/2073407976426180913](https://zhuanlan.zhihu.com/p/2073407976426180913) | `source/_posts/2026-08-19-da-nao-ting-bu-xia-lai-shi-yin-wei-ni-yi-zhi-zai-du.md` | 0 | success |
