@@ -10,7 +10,7 @@
 
 ## 1. 本地预览
 
-要求 **Node.js 20+**（CI 固定 Node 22，见 `.nvmrc`）。
+要求 **Node.js 20+**（CI 固定 Node 22，见 `.github/workflows/deploy.yml` 的 `NODE_VERSION`；本地见 `.nvmrc`）。
 
 ```bash
 npm ci              # 首次：按 package-lock.json 精确安装
@@ -38,7 +38,7 @@ cd /tmp/pages-sim && python3 -m http.server 8731
 ### 新增文章
 
 ```bash
-npx hexo new post "文章标题"      # 生成 source/_posts/2026-11-17-文章标题.md
+npx hexo new post "文章标题"      # 生成 source/_posts/<YYYY-MM-DD>-文章标题.md（日期取当天）
 ```
 
 也可以直接把 Markdown 文件放进 `source/_posts/`，文件名建议 `YYYY-MM-DD-english-slug.md`。
@@ -87,9 +87,9 @@ description: 一句话摘要，用于 <meta name="description">   # 可选
 
 ```
 _config.yml                 # 站点配置（url / root / 主题 / 高亮 / 分页）
-_config.zen.yml             # 主题配置（随仓库提交；Hexo 读 themes/zen/_config.yml 后由它覆盖）
+_config.zen.yml             # 主题配置（随仓库提交；主题目录没有 _config.yml，配置全部写这里）
 package.json / lock         # 依赖与锁定版本（构建可复现）
-.github/workflows/deploy.yml# CI：构建 + 自检 + 发布 Pages
+.github/workflows/deploy.yml # CI：构建 + 自检 + 发布 Pages
 tools/verify-build.mjs      # 子路径自检脚本（CI 与本地共用）
 themes/zen/                 # vendored 主题（上游 + 本仓库补丁，见该目录 UPSTREAM.md）
   layout/                   # EJS 模板
@@ -125,10 +125,10 @@ push → main
 - **artifact 方式**：不再需要 `gh-pages` 分支，也不需要在仓库里提交 `public/`。
 - 仓库 Pages 设置必须是 **Settings → Pages → Build and deployment → Source: GitHub Actions**
   （已通过 API 在 `yuhang234/hang` 上设为 `build_type: workflow`）。
-- 工作流第一步有**仓库守卫**：`$GITHUB_REPOSITORY` 不是 `yuhang234/hang` 就直接失败，
+- Checkout 之后立即执行**仓库守卫**：`$GITHUB_REPOSITORY` 不是 `yuhang234/hang` 就直接失败，
   防止误把博客发布到别的仓库（尤其是 `yuhang234.github.io`）。
 - 失败可见性：构建/发布失败时会写 `$GITHUB_STEP_SUMMARY`（仓库、分支、提交、Node 版本、
-  常见原因），并有 `ls public` 之类的现场输出；日志不会静默。
+  常见原因）；构建失败时还有 `ls public` 之类的现场输出，日志不会静默。
 - `permissions` 只给 `contents: read`、`pages: write`、`id-token: write`；`concurrency`
   保证同一时间只有一次发布。
 
