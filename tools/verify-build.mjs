@@ -8,8 +8,8 @@
  * hexo server（挂在根路径）测不出来，所以单独做静态检查。
  *
  * 用法：
- *   node scripts/verify-build.mjs          # 检查 public/
- *   node scripts/verify-build.mjs --quiet
+ *   node tools/verify-build.mjs          # 检查 public/
+ *   node tools/verify-build.mjs --quiet
  */
 
 import fs from 'node:fs';
