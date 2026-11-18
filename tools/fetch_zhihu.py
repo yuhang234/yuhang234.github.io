@@ -35,12 +35,14 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta, timezone
 
 PROFILE = "50-48-84-78-90"
 POSTS_URL = f"https://www.zhihu.com/people/{PROFILE}/posts"
 ARTICLE_URL = "https://zhuanlan.zhihu.com/p/{id}"
 CMD = "/mnt/c/Windows/System32/cmd.exe"
 CWD_WIN = "/mnt/c"
+CST = timezone(timedelta(hours=8))
 
 DEFAULT_WIN_TMP = r"C:\bu_tmp\zhihu"
 DEFAULT_SESSION = "hang"
@@ -119,8 +121,11 @@ class Bridge:
         env = dict(os.environ)
         if self.keep_stderr:
             env["ZHIHU_KEEP_STDERR"] = "1"
-        subprocess.run([CMD, "/c", cmd], cwd=CWD_WIN, env=env, timeout=timeout,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            subprocess.run([CMD, "/c", cmd], cwd=CWD_WIN, env=env, timeout=timeout,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except subprocess.SubprocessError as exc:
+            raise RuntimeError(f"opencli command failed: {exc}") from exc
         if not os.path.exists(out_wsl):
             raise RuntimeError("helper produced no output (Windows command failed)")
         raw = open(out_wsl, encoding="utf-8", errors="replace").read().strip()
@@ -300,15 +305,11 @@ def slugify(title: str, article_id: str) -> str:
 
 def parse_time(display: str, published: str, modified: str) -> dict:
     """Resolve publish time.  `display` is the visible ContentItem-time text."""
-    from datetime import datetime, timedelta, timezone
-
-    cst = timezone(timedelta(hours=8))
-
     def to_cst(value: str):
         dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
         if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=cst)
-        return dt.astimezone(cst)
+            dt = dt.replace(tzinfo=CST)
+        return dt.astimezone(CST)
 
     iso = published or ""
     dt = None
@@ -553,7 +554,7 @@ class Migration:
                   f"keeping the existing manifest", flush=True)
 
         def write_manifest():
-            if manifest_ok:
+            if manifest_ok and covered_all:
                 self.render_manifest(discovered, total)
 
         items = discovered
@@ -562,9 +563,10 @@ class Migration:
             items = [i for i in items if i["id"] in wanted]
         if self.args.limit:
             items = items[: self.args.limit]
-        if len(items) != len(discovered):
+        covered_all = len(items) == len(discovered)
+        if not covered_all:
             print(f"processing {len(items)} of {len(discovered)} article(s); "
-                  f"the manifest still covers all of them", flush=True)
+                  f"the manifest is left untouched", flush=True)
 
         processed = failed = 0
         consecutive_failures = 0
@@ -656,27 +658,89 @@ class Migration:
         return 0 if failed == 0 and manifest_ok else 1
 
     # -- manifest ---------------------------------------------------------
+    def post_index(self):
+        index = {}
+        if not os.path.isdir(self.posts_dir):
+            return index
+        for name in sorted(os.listdir(self.posts_dir)):
+            if not name.endswith(".md"):
+                continue
+            path = os.path.join(self.posts_dir, name)
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    head = fh.read(4000)
+            except OSError:
+                continue
+            url = re.search(r"^original_url:\s*(\S+)\s*$", head, re.M)
+            if not url:
+                continue
+            found = re.search(r"/p/(\d+)", url.group(1))
+            if not found:
+                continue
+            date = re.search(r"^date:\s*(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\s*$", head, re.M)
+            shown = re.search(r"^zhihu_time:\s*(.+)$", head, re.M)
+            try:
+                zhihu_time = json.loads(shown.group(1)) if shown else ""
+            except (TypeError, ValueError):
+                zhihu_time = ""
+            index[found.group(1)] = {
+                "file": os.path.relpath(path, self.root),
+                "date": date.group(1) if date else "",
+                "zhihu_time": zhihu_time,
+            }
+        return index
+
+    @staticmethod
+    def api_date(item):
+        created = item.get("created")
+        if created in (None, ""):
+            return ""
+        try:
+            stamp = int(created)
+        except (TypeError, ValueError):
+            return ""
+        return datetime.fromtimestamp(stamp, CST).strftime("%Y-%m-%d %H:%M:%S")
+
+    def disk_image_count(self, article_id):
+        folder = os.path.join(self.images_root, article_id)
+        if not os.path.isdir(folder):
+            return 0
+        return sum(1 for name in os.listdir(folder)
+                   if not name.startswith(".") and os.path.isfile(os.path.join(folder, name)))
+
     def render_manifest(self, items, total):
         rows = []
+        posts = self.post_index()
         counts = {"success": 0, "partial": 0, "failed": 0, "unobtainable": 0, "pending": 0}
         for index, item in enumerate(items, start=1):
             aid = item["id"]
             rec = self.records.get(aid, {})
-            status = rec.get("status", "pending")
+            disk = posts.get(aid)
+            if disk:
+                status = "partial" if rec.get("status") == "partial" else "success"
+            else:
+                status = rec.get("status") if rec.get("status") in {"failed", "unobtainable"} \
+                    else "pending"
             counts[status] = counts.get(status, 0) + 1
-            date = rec.get("date") or "发表时间未知"
-            if rec.get("date_note"):
-                date += "（" + rec["date_note"] + "）"
-            atype = rec.get("article_type") or item.get("article_type") or ""
+            date = (self.api_date(item) or (disk["date"] if disk else "")
+                    or rec.get("date") or "发表时间未知")
+            note = ""
+            if disk and disk["zhihu_time"].startswith("编辑于"):
+                note = "页面仅显示「编辑于」；发表时间取自 datePublished 元数据"
+            elif rec.get("date_note") and rec.get("date") == date:
+                note = rec["date_note"]
+            if note:
+                date += "（" + note + "）"
+            atype = item.get("article_type") or rec.get("article_type") or ""
             atype_label = {"normal": "原创"}.get(atype, atype or "未知")
             rows.append("| {} | {} | {} | {} | {} | {} | {} | {} |".format(
                 index,
-                escape_md(rec.get("title") or item.get("title") or ""),
+                escape_md(item.get("title") or rec.get("title") or ""),
                 atype_label,
                 escape_md(date),
                 f"[{ARTICLE_URL.format(id=aid)}]({ARTICLE_URL.format(id=aid)})",
-                "`" + rec["file"] + "`" if rec.get("file") else "—",
-                rec.get("image_count", 0),
+                "`" + disk["file"] + "`" if disk else "—",
+                self.disk_image_count(aid),
                 status,
             ))
         head = f"""# 知乎文章迁移清单
@@ -685,7 +749,7 @@ class Migration:
 - 文章总数：{total or len(items)}（主页「文章」计数），本清单条目 {len(items)}
 - 状态统计：成功 {counts['success']} / 部分成功 {counts['partial']} / 失败 {counts['failed']} / 无法获取 {counts.get('unobtainable', 0)} / 未处理 {counts['pending']}
 - 正文文件：`source/_posts/`；图片目录：`source/images/zhihu/<知乎文章 id>/`
-- 发表时间优先取自文章页 `meta[itemprop=datePublished]`，缺失时回退到页面可见文本并在表内注明；页面可见文本「发布于/编辑于 …」原文记录在每篇 Front Matter 的 `zhihu_time` 字段
+- 发表时间取自知乎文章 API 的 `created` 时间戳（+08:00），缺失时回退到正文 Front Matter 的 `date`；页面可见文本「发布于/编辑于 …」原文记录在每篇 Front Matter 的 `zhihu_time` 字段
 - 迁移保留原文全部文字，未润色、未删减；知乎编辑器产生的零宽空格、空占位段落已去除（纯排版噪声，不含文字）
 - `tags` 统一为 `知乎`（迁移来源标记，非原文标签）
 - 文章类型：`原创` 对应知乎 API `article_type=normal`；非原创（转发/回答/想法）如出现会按其原始类型标注，不冒充原创
