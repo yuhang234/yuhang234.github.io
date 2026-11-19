@@ -41,9 +41,10 @@ asset is missing.
 
 The site is a GitHub Pages **project page**, served from the `/hang/` subpath. This is
 why `_config.yml` pairs `url: https://yuhang234.github.io/hang` with `root: /hang/`;
-a mismatch breaks every CSS, JS, and image request on the live site, and it cannot be
-caught by `hexo server`, which serves from the root path. `tools/verify-build.mjs`
-exists to catch exactly that class of error.
+a mismatch breaks every CSS, JS, and image request on the live site. `hexo server` mounts at
+`config.root` too, so it serves the site at `http://localhost:4000/hang/` and redirects `/`
+there; it therefore reproduces the subpath layout locally, but it does not scan every emitted
+link for a missing prefix. `tools/verify-build.mjs` exists to catch exactly that class of error.
 
 `.github/workflows/deploy.yml` builds the site and deploys it on every push to `main`.
 
