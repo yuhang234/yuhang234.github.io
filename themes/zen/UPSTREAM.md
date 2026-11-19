@@ -80,7 +80,7 @@
 
 **分页关闭**：这三个模板都不渲染 `paginator`，所以 `_config.yml` 里
 `category_generator.per_page` 与 `tag_generator.per_page` 都设为 `0`（与 `archive_generator`
-一致）。否则 `/tags/知乎/` 只显示第一页 10 篇，而列表页写着「23 篇」，`/page/2/`、`/page/3/`
+一致）。否则某个标签词条页只显示第一页 10 篇，而列表页写着全部篇数，`/page/2/`、`/page/3/`
 又没有入口；设成 `0` 后每个词条页一次列出全部文章。
 
 **已接受的权衡（dropped paginator / orphaned pages）**：上游 `index.ejs` 不渲染 `paginator`，
