@@ -9,6 +9,7 @@
   "scripts": {
     "build": "hexo generate && node tools/verify-build.mjs",
     "clean": "hexo clean",
+    "test": "npm run clean && npm run build",
     "server": "hexo server",
     "preview": "hexo server --open",
     "new": "hexo new",

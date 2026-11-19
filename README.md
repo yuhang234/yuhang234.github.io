@@ -27,6 +27,16 @@ fails the build when any internal link in the output is missing the `/hang/` pre
 Run `npm run clean` before `npm run build` after removing posts, so stale pages do not
 survive the regeneration.
 
+## Test
+
+```bash
+npm test          # hexo clean + hexo generate + tools/verify-build.mjs
+```
+
+`npm test` is the pipeline check: it wipes `public/`, rebuilds the site, and runs the
+subpath verifier, exiting non-zero if any `/hang/` link, required artifact, or referenced
+asset is missing.
+
 ## Deployment
 
 The site is a GitHub Pages **project page**, served from the `/hang/` subpath. This is
