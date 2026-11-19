@@ -57,7 +57,7 @@
 
 上游只留下一个 0 字节的 `categories.ejs` 占位，既没有 `tags.ejs`，也没有单个词条页与归档页的模板。
 而导航里有「分类 / 标签」两项，`index.ejs` 又只列 `site.posts`；那些入口一旦点进去就会退回
-`index.ejs`，显示全站 24 篇，而不是该词条自己的文章。为此补了下面五个模板，全部沿用上游
+`index.ejs`，显示全站所有文章，而不是该词条自己的文章。为此补了下面五个模板，全部沿用上游
 `index.ejs` 的标记结构（`main` + `h2` + `ul.blog-posts`）与 `style.min.css` 已有样式，
 **不引入任何新的 CSS**，所以外观仍由 `style.min.css` 单独决定：
 
