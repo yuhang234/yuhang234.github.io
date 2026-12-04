@@ -1,5 +1,5 @@
 ---
-title: SuperAgent 的优势和弊端，以及好奇心的使用与管理
+title: SuperAgent 的优势和弊端
 date: 2026-11-23 14:00:00
 tags:
   - Agent

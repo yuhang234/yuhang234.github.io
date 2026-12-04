@@ -1,0 +1,82 @@
+/* 文章页左侧目录（配合 layout/post.ejs 与 source/js/toc.js） */
+
+.post-toc {
+    display: none;
+}
+
+@media (min-width: 1280px) {
+    .post-toc {
+        display: block;
+        position: fixed;
+        top: 32px;
+        left: calc(50% - 620px);
+        width: 210px;
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+        padding-right: 16px;
+        border-right: 1px solid #eee;
+        font-size: 0.85em;
+        line-height: 1.45;
+    }
+}
+
+.post-toc-title {
+    margin: 0 0 8px;
+    font-family: var(--font-main);
+    font-size: 0.95em;
+    font-weight: 700;
+    color: var(--heading-color);
+    letter-spacing: 0.04em;
+}
+
+.post-toc-list,
+.post-toc-list-child {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+}
+
+.post-toc-list-child {
+    margin-left: 2px;
+    padding-left: 10px;
+    border-left: 1px solid #eee;
+}
+
+.post-toc-list-item {
+    margin: 1px 0;
+}
+
+.post-toc-list-link {
+    display: block;
+    padding: 3px 0 3px 8px;
+    border-left: 2px solid transparent;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.15s linear, border-color 0.15s linear;
+}
+
+.post-toc-list-link:hover {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+.post-toc-list-item.is-active > .post-toc-list-link {
+    color: var(--link-color);
+    border-left-color: var(--link-color);
+    font-weight: 600;
+}
+
+.post-toc-list-level-3 > .post-toc-list-link {
+    padding-left: 16px;
+    font-size: 0.95em;
+}
+
+/* 侧栏滚动条细一点，别抢正文的注意力 */
+.post-toc::-webkit-scrollbar {
+    width: 4px;
+}
+
+.post-toc::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 2px;
+}
