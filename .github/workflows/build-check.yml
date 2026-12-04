@@ -39,5 +39,5 @@ jobs:
       - name: Generate site
         run: npx hexo generate
 
-      - name: Verify build (sub-path /hang/)
+      - name: Verify build (root path /)
         run: node tools/verify-build.mjs

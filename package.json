@@ -2,7 +2,7 @@
   "name": "hang-blog",
   "version": "1.0.0",
   "private": true,
-  "description": "个人博客（Hexo + Zen 主题），部署于 https://yuhang234.github.io/hang/",
+  "description": "个人博客（Hexo + Zen 主题），部署于 GitHub Pages 用户主页 https://yuhang234.github.io/",
   "engines": {
     "node": ">=20.0.0"
   },

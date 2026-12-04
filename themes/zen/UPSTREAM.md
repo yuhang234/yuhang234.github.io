@@ -30,11 +30,11 @@
 
 除此之外的全部文件都是上游原样内容。改动只有下面三组：
 
-### 1. 子路径部署补丁（必须，否则 `/hang/` 下会崩）
+### 1. 站内链接补丁（必须，否则站名/404 会跳错站点）
 
 | 文件 | 改动 |
 | --- | --- |
-| `layout/partial/header.ejs` | 站名链接 `href="/"` → `href="<%- url_for('/') %>"`，否则点站名跳到域名根（另一个仓库的站点） |
+| `layout/partial/header.ejs` | 站名链接 `href="/"` → `href="<%- url_for('/') %>"`，跟随 `_config.yml` 的 `root` 生成正确地址 |
 | `layout/404.ejs` | 「返回主页」`href="/"` → `href="<%- url_for('/') %>"` |
 
 `layout/partial/footer.ejs` 保持上游原样：上游页脚没有硬编码 `href="/"`，
@@ -85,7 +85,7 @@
 
 **已接受的权衡（dropped paginator / orphaned pages）**：上游 `index.ejs` 不渲染 `paginator`，
 而 `_config.yml` 里 `index_generator.per_page` 仍是 10，于是 Hexo 会额外产出
-`/hang/page/2/`、`/page/3/` 这些与首页字节相同的整站列表，且没有任何入口链接过去。
+`/page/2/`、`/page/3/` 这些与首页字节相同的整站列表，且没有任何入口链接过去。
 这属于「按上游原样保留 `index.ejs`」的必然结果，评审（review-2）判定 `no-op`，
 本仓库接受现状、不作为缺陷修补；要消除它只能改上游模板或调 `per_page`，两者都超出本任务范围。
 
@@ -137,7 +137,7 @@ Only in themes/zen: UPSTREAM.md
 5. 重新补上 `layout/categories.ejs`、`layout/tags.ejs`、`layout/category.ejs`、`layout/tag.ejs`、
    `layout/archive.ejs`（参考本文件第 3 组）；
 6. 更新本文件顶部的「固定的上游提交」；
-7. `npm run build` —— `tools/verify-build.mjs` 会拦住子路径前缀被回退、以及自建样式覆盖层复活；
-8. 本地按 README 第 1 节的 `/hang/` 子路径方式预览一遍。
+7. `npm run build` —— `tools/verify-build.mjs` 会拦住旧 `/hang/` 前缀残留、以及自建样式覆盖层复活；
+8. 本地按 README 第 1 节的方式预览一遍（根路径 `http://localhost:4000/`）。
 
 上游若已修复上述子路径问题，对应补丁可以删掉并同步更新本文件。

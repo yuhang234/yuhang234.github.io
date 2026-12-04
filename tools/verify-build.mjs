@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * 构建产物自检：保证子路径部署（/hang/）没有被破坏。
+ * 构建产物自检：保证根路径部署（https://yuhang234.github.io/）没有被破坏。
  *
- * 背景：站点部署在 https://yuhang234.github.io/hang/ 这个子路径下。
- * 只要产物里出现以 "/" 开头、却没有 "/hang/" 前缀的站内链接，
- * 线上就是 404（CSS / JS / 图片 / 文章页全挂）。这类错误本地
- * hexo server（挂在根路径）测不出来，所以单独做静态检查。
+ * 背景：本仓库是 GitHub Pages 用户主页（<user>.github.io），站点挂在域名根路径，
+ * `_config.yml` 里 url 与 root 必须配对为 `https://yuhang234.github.io` 与 `/`。
+ * 迁移前站点在 /hang/ 子路径下，如果产物里还残留 /hang/ 前缀，线上同样 404。
+ * 本脚本做静态检查，hexo server 挂在根路径，测不出这类问题。
  *
  * 用法：
  *   node tools/verify-build.mjs          # 检查 public/
@@ -18,7 +18,8 @@ import process from 'node:process';
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const EXPECTED_PREFIX = '/hang/';
+const SITE_URL = 'https://yuhang234.github.io';
+const LEGACY_PREFIX = '/hang/';
 const quiet = process.argv.includes('--quiet');
 
 const errors = [];
@@ -27,11 +28,11 @@ const checks = [];
 
 function ok(name, detail = '') {
   checks.push({ name, detail });
-  if (!quiet) console.log(`  \u2713 ${name}${detail ? ` — ${detail}` : ''}`);
+  if (!quiet) console.log(`  ✓ ${name}${detail ? ` — ${detail}` : ''}`);
 }
 function fail(message) {
   errors.push(message);
-  console.error(`  \u2717 ${message}`);
+  console.error(`  ✗ ${message}`);
 }
 function warn(message) {
   warnings.push(message);
@@ -55,8 +56,7 @@ if (!fs.existsSync(PUBLIC_DIR)) {
   process.exit(1);
 }
 
-// 1) 必需产物：外观只由上游样式表决定（style.min.css + 上游自带的代码高亮配色），
-//    本仓库不再维护任何覆盖层，所以 css/reading.css 必须不存在
+// 1) 必需产物
 const required = ['index.html', '404.html', 'css/style.min.css'];
 for (const rel of required) {
   const full = path.join(PUBLIC_DIR, rel);
@@ -71,24 +71,37 @@ if (fs.existsSync(path.join(PUBLIC_DIR, 'css/reading.css'))) {
   ok('产物里没有本仓库自建样式层（css/reading.css 已移除）');
 }
 
-// 2) 首页必须引用 /hang/ 前缀的样式
+// 2) 首页：站内绝对链接必须以 / 开头（根路径部署），且不得残留 /hang/ 前缀
 if (fs.existsSync(path.join(PUBLIC_DIR, 'index.html'))) {
   const indexHtml = fs.readFileSync(path.join(PUBLIC_DIR, 'index.html'), 'utf8');
-  const cssRefs = [...indexHtml.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map(m => m[1]);
-  if (cssRefs.length === 0) {
+  const refs = [...indexHtml.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map(m => m[1]);
+  if (refs.length === 0) {
     fail('首页没有任何以 / 开头的站内资源引用，配置可能有问题');
   }
-  const badOnIndex = cssRefs.filter(u => !u.startsWith('//') && !u.startsWith(EXPECTED_PREFIX));
-  if (badOnIndex.length > 0) {
-    fail(`首页存在未加 ${EXPECTED_PREFIX} 前缀的站内链接：${badOnIndex.join(', ')}`);
+  const legacy = refs.filter(u => !u.startsWith('//') && u.startsWith(LEGACY_PREFIX));
+  if (legacy.length > 0) {
+    fail(`首页仍残留旧子路径前缀 ${LEGACY_PREFIX}：${legacy.join(', ')}`);
   } else {
-    ok(`首页站内链接均为 ${EXPECTED_PREFIX} 前缀`, `${cssRefs.length} 处`);
+    ok('首页站内链接均为根路径', `${refs.length} 处`);
   }
   if (indexHtml.includes('class="blog-posts"')) ok('首页渲染出文章列表');
   else fail('首页没有渲染出文章列表（主题布局可能未生效）');
 }
 
-// 3) 全量扫描 HTML：站内绝对链接必须带 /hang/ 前缀
+// 2b) url 配对检查：atom.xml 里的绝对地址必须等于站点根
+const atomPath = path.join(PUBLIC_DIR, 'atom.xml');
+if (fs.existsSync(atomPath)) {
+  const atom = fs.readFileSync(atomPath, 'utf8');
+  const ids = [...atom.matchAll(/<id>(https?:\/\/[^<]+)<\/id>/g)].map(m => m[1]);
+  const wrong = ids.filter(u => !u.startsWith(`${SITE_URL}/`));
+  if (ids.length === 0) warn('atom.xml 里没有任何绝对地址，无法校验 _config.yml 的 url');
+  else if (wrong.length > 0) fail(`atom.xml 的绝对地址与 ${SITE_URL}/ 不匹配：${wrong.slice(0, 3).join(', ')}`);
+  else ok(`atom.xml 的绝对地址均为 ${SITE_URL}/`, `${ids.length} 条`);
+} else {
+  warn('没有生成 atom.xml，跳过 url 配对检查');
+}
+
+// 3) 全量扫描 HTML：不得残留 /hang/ 前缀
 const htmlFiles = walk(PUBLIC_DIR).filter(f => f.endsWith('.html'));
 const offenders = new Map();
 const attrRe = /(?:href|src)="(\/[^"]*)"/g;
@@ -99,7 +112,7 @@ for (const file of htmlFiles) {
   for (const match of html.matchAll(attrRe)) {
     const url = match[1];
     if (url.startsWith('//')) continue; // 协议相对外链
-    if (!url.startsWith(EXPECTED_PREFIX)) {
+    if (url.startsWith(LEGACY_PREFIX)) {
       if (!offenders.has(url)) offenders.set(url, new Set());
       offenders.get(url).add(rel);
     }
@@ -107,21 +120,22 @@ for (const file of htmlFiles) {
 }
 
 if (offenders.size === 0) {
-  ok(`全部 ${htmlFiles.length} 个 HTML 页面的站内链接都带 ${EXPECTED_PREFIX} 前缀`);
+  ok(`全部 ${htmlFiles.length} 个 HTML 页面都没有残留 ${LEGACY_PREFIX} 前缀`);
 } else {
   for (const [url, pages] of offenders) {
-    fail(`链接缺 ${EXPECTED_PREFIX} 前缀：${url}（出现在 ${[...pages].slice(0, 3).join(', ')}）`);
+    fail(`链接仍带旧前缀 ${LEGACY_PREFIX}：${url}（出现在 ${[...pages].slice(0, 3).join(', ')}）`);
   }
 }
 
-// 4) 被引用的站内资源真的存在（改了 root 但没改 url 时这里最容易炸）
+// 4) 被引用的站内资源真的存在（改 root 但没改 url 时这里最容易炸）
 const referenced = new Set();
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
-  for (const match of html.matchAll(/(?:href|src)="(\/hang\/[^"]*)"/g)) {
+  for (const match of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const url = match[1].split('#')[0].split('?')[0];
+    if (url.startsWith('//')) continue;
     if (url.endsWith('/')) continue; // 目录，由 index.html 承接
-    const relPath = decodeURIComponent(url.slice(EXPECTED_PREFIX.length));
+    const relPath = decodeURIComponent(url.slice(1));
     if (!relPath.includes('.')) continue;
     referenced.add(relPath);
   }
@@ -133,12 +147,19 @@ if (missingAssets.length === 0) {
   for (const rel of missingAssets) fail(`引用了不存在的文件：/${rel}`);
 }
 
-// 5) 文章页与图片自适应等基本约定
+// 5) 文章页与基本约定
 const postDirs = fs
   .readdirSync(PUBLIC_DIR, { withFileTypes: true })
   .filter(e => e.isDirectory() && /^\d{4}$/.test(e.name));
 if (postDirs.length > 0) ok('存在按日期归档的文章目录', postDirs.map(d => d.name).join(', '));
 else warn('没有生成任何文章页（source/_posts/ 为空？）');
+
+// 6) 站点根下不应出现旧的子路径目录
+if (fs.existsSync(path.join(PUBLIC_DIR, 'hang'))) {
+  fail('产物里出现了 hang/ 目录：站点已迁到根路径，不应再有子路径产物');
+} else {
+  ok('产物里没有旧的 hang/ 子路径目录');
+}
 
 console.log('');
 if (warnings.length > 0) {
@@ -146,7 +167,7 @@ if (warnings.length > 0) {
 }
 if (errors.length > 0) {
   console.error(`失败：${errors.length} 项检查未通过`);
-  console.error('子路径部署会被破坏，请检查 _config.yml 的 url / root 配对，以及主题布局中的 href。\n');
+  console.error('根路径部署会被破坏，请检查 _config.yml 的 url / root 配对，以及主题布局中的 href。\n');
   process.exit(1);
 }
-console.log(`通过：${checks.length} 项检查全部成功，产物可用于 ${EXPECTED_PREFIX} 子路径部署。\n`);
+console.log(`通过：${checks.length} 项检查全部成功，产物可用于根路径部署（${SITE_URL}/）。\n`);

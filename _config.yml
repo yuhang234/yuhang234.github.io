@@ -1,9 +1,10 @@
 # ===========================================================================
 # Hexo 站点配置
-# 关键项：url 与 root 必须配对，站点部署在子路径 /hang/ 下
-#   url:  https://yuhang234.github.io/hang
-#   root: /hang/
-# 两者不匹配会导致 CSS / JS / 图片全部 404（见 README「Deployment」）。
+# 本仓库是 GitHub Pages 用户主页（yuhang234/yuhang234.github.io），
+# 站点部署在域名根路径：
+#   url:  https://yuhang234.github.io
+#   root: /
+# 两者必须配对；写成 /hang/ 之类的子路径会导致全站资源 404。
 # ===========================================================================
 
 # 站点
@@ -16,9 +17,9 @@ language: zh-CN
 timezone: 'Asia/Shanghai'
 
 # URL
-url: https://yuhang234.github.io/hang
-# 重要：项目页部署在 /<repo>/ 子路径下
-root: /hang/
+url: https://yuhang234.github.io
+# 用户主页：部署在域名根路径
+root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -46,7 +47,7 @@ external_link:
 filename_case: 0
 render_drafts: false
 # 图片统一放 source/images/，文章里写站内绝对路径（如 /images/x.png）；
-# marked 渲染时会把站内绝对路径补上 root（/hang/），所以不要自己再写 /hang/ 前缀
+# marked 渲染时会把站内绝对路径补上 root（/），所以不要再写 /hang/ 之类的前缀
 post_asset_folder: false
 relative_link: false
 future: true
@@ -110,7 +111,7 @@ index_generator:
   per_page: 10
   order_by: -date
 
-# RSS 订阅：hexo-generator-feed 生成 /hang/atom.xml，导航里的 RSS 指向它
+# RSS 订阅：hexo-generator-feed 生成 /atom.xml，导航里的 RSS 指向它
 feed:
   type: atom
   path: atom.xml

@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
 # 推送到 main 即构建并发布到 GitHub Pages（artifact 方式，不需要 gh-pages 分支）
-# 目标地址：https://yuhang234.github.io/hang/
+# 本仓库是用户主页仓库 yuhang234/yuhang234.github.io，目标地址：https://yuhang234.github.io/
 
 on:
   push:
@@ -31,14 +31,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: 仓库守卫（不得部署到 yuhang234.github.io）
+      - name: 仓库守卫（只允许用户主页仓库部署到根域名）
         run: |
-          if [ "$GITHUB_REPOSITORY" != "yuhang234/hang" ]; then
-            echo "::error::此工作流只允许在 yuhang234/hang 上运行，当前仓库为 $GITHUB_REPOSITORY"
+          if [ "$GITHUB_REPOSITORY" != "yuhang234/yuhang234.github.io" ]; then
+            echo "::error::此工作流只允许在 yuhang234/yuhang234.github.io 上运行，当前仓库为 $GITHUB_REPOSITORY"
             {
               echo "### ❌ 仓库不匹配"
-              echo "该站点必须部署在 \`yuhang234/hang\` 项目页（/hang/ 子路径）。"
-              echo "\`yuhang234.github.io\` 是独立的求职主页仓库，禁止被覆盖。"
+              echo "该站点必须部署在 \`yuhang234/yuhang234.github.io\` 用户主页（根路径 /）。"
+              echo "求职主页已迁到 \`yuhang234/jobs\`（/jobs/ 子路径），禁止被覆盖。"
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
@@ -56,7 +56,7 @@ jobs:
       - name: Build site
         run: npx hexo generate
 
-      - name: Verify subpath build (/hang/)
+      - name: Verify root-path build (/)
         run: node tools/verify-build.mjs
 
       - name: Add .nojekyll
@@ -81,7 +81,7 @@ jobs:
             echo "Node: $(node --version)"
             echo "npm:  $(npm --version)"
             echo "常见原因：package-lock.json 与 package.json 不一致（npm ci 报错）、"
-            echo "_config.yml 的 url/root 没配对导致子路径自检失败、或 Pages 未开启。"
+            echo "_config.yml 的 url/root 没配对（应为根路径 /）、或 Pages 未开启。"
           } >> "$GITHUB_STEP_SUMMARY"
           echo "--- 产物目录 ---"
           ls -la public || true
@@ -106,5 +106,5 @@ jobs:
             echo "构建已通过，但 artifacts 发布到 Pages 失败。"
             echo "检查：仓库 Settings → Pages → Source 是否为 \"GitHub Actions\"；"
             echo "当前环境是否为 github-pages；部署是否被 concurrency 取消。"
-            echo "站点地址：https://yuhang234.github.io/hang/"
+            echo "站点地址：https://yuhang234.github.io/"
           } >> "$GITHUB_STEP_SUMMARY"

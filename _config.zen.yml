@@ -8,7 +8,7 @@
 # 站点图标（放在 source/favicon.svg，可换成 png/jpg 后同步改这里）
 favicon: favicon.svg
 
-# 顶部导航。链接写站点内的相对路径，主题会用 url_for() 自动加上 /hang/ 前缀
+# 顶部导航。链接写站点内的相对路径，主题会用 url_for() 自动加上站点根（/）前缀
 menu:
   首页: /
   分类: categories/
