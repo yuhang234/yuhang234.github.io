@@ -1,7 +1,7 @@
 <%
-  // 文章页左侧目录：只取 h2 / h3，避免长笔记（上百个 h4）把侧栏撑爆
+  // 文章页左侧目录：包含全部标题层级（h1–h6），完整呈现文章结构
   const tocHtml = is_post()
-    ? toc(page.content, { list_number: false, min_depth: 2, max_depth: 3, class: 'post-toc-list' })
+    ? toc(page.content, { list_number: false, min_depth: 1, max_depth: 6, class: 'post-toc-list' })
     : '';
 %>
 <% if (tocHtml) { %>
